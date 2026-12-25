@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aliyu Muhammed Sudays, machine learning and AI engineer</title>
+<meta name="description" content="Portfolio of Aliyu Muhammed Sudays, a machine learning and AI engineer building explainable models, RAG applications and the software around them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aliyu Muhammed Sudays, machine learning and AI engineer">
+<meta property="og:description" content="Explainable models, RAG applications and the software around them. Try a trained model live on the page.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Pink raises a prediction and blue lowers it, as in SHAP plots. Those two colours mean the same thing everywhere on the page. */
+@font-face{font-family:Schibsted;src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a26);--ice:light-dark(#d9edf7,#0c2838);--ink:light-dark(#06222e,#e6f3f9);--soft:light-dark(#3f5a67,#a5bfcc);--line:light-dark(#b9d3df,#24465a);--deep:#06222e;--pink:#ff2e7e;--blue:#2f9bf4;--pinkt:light-dark(#c40f55,#ff7dac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Schibsted,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px);font-weight:750}
+h3{font-size:clamp(23px,2.5vw,30px);font-weight:700}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:650;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--pink);border-color:var(--pink);color:var(--deep)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:650}.links a{padding:9px 0}
+.stack{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:12px}
+header{position:sticky;top:0;z-index:5;background:var(--ice);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:8px 26px;min-height:68px}
+header .me{font-weight:750;text-decoration:none;margin-right:auto;font-size:18px}
+header nav{display:flex;gap:22px}header nav a{text-decoration:none;padding:12px 0;font-size:16px}header nav a:hover{text-decoration:underline}
+header .btn{min-height:44px;padding:0 16px;font-size:15px}
+header .btn{white-space:nowrap}
+@media(max-width:860px){header nav{display:none}}@media(max-width:420px){header .me{font-size:15px}header .btn{padding:0 12px;font-size:14px}}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="w">
+  <a class="me" href="#top">Aliyu Muhammed Sudays</a>
+  <nav aria-label="Main"><a href="#products">AI products</a><a href="#models">Models</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+  <a class="btn" data-cv href="Aliyu_Muhammed_Sudays_CV.pdf" download>Download CV</a>
+</div></header>
+
+<main id="main">
+<style>
+.hero{background:var(--ice);padding:clamp(36px,5vw,68px) 0 clamp(48px,6vw,80px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,68px);font-weight:800;line-height:1;letter-spacing:-.035em}
+.hero p.lead{font-size:clamp(18px,1.7vw,21px);margin:24px 0 30px;max-width:46ch}
+.demo{background:var(--deep);color:#e6f3f9;border-radius:10px;padding:clamp(18px,2.4vw,30px)}
+.demo h2{font-size:21px;letter-spacing:-.01em}.demo>p{font-size:15px;color:#a9c4d1;margin-top:6px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:20px 0 22px}
+.ctl label{font-size:14px;color:#a9c4d1;display:block}.ctl .wide{grid-column:1/-1}.ctl b{color:#fff;font-variant-numeric:tabular-nums}
+.ctl select{width:100%;min-height:44px;margin-top:4px;background:#10394b;color:#fff;border:1px solid #2c5a6e;border-radius:6px;padding:0 10px;font-size:16px}
+.ctl select:disabled{opacity:.55}
+.ctl input{width:100%;height:32px;margin:2px 0 0;accent-color:var(--pink);display:block}
+.res{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;border-top:1px solid #24465a;padding-top:16px}
+.res strong{font-size:clamp(46px,5vw,62px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res span{font-size:17px}
+.wf{margin-top:14px;display:grid;gap:5px}
+.wf div{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.wf i{display:block;position:relative;height:22px;background:linear-gradient(#2c5a6e,#2c5a6e) var(--z,50%) 0/1px 100% no-repeat}
+.wf i u{position:absolute;top:3px;bottom:3px;border-radius:2px;transition:left .25s,width .25s}
+.up{background:var(--pink)}.dn{background:var(--blue)}
+.wf em{font-style:normal;text-align:right}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#a9c4d1;margin-top:12px}.key s{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+@media(max-width:940px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ctl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.wf div{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.8em;font-size:13px}}
+</style>
+<section class="hero" id="top"><div class="w">
+  <div>
+    <h1>I build machine learning that explains itself.</h1>
+    <p class="lead">I’m Aliyu, a machine learning and AI engineer in Nigeria. I take projects from raw data to working software: predictive models, retrieval-based AI apps, and the APIs and interfaces around them.</p>
+    <div class="row"><a class="btn" href="#products">See my work</a><a class="btn alt" data-cv href="Aliyu_Muhammed_Sudays_CV.pdf" download>Download CV</a></div>
+    <div class="links" style="margin-top:20px"><a href="https://github.com/M-sudais">GitHub</a><a href="https://www.linkedin.com/in/aliyu-muhammed-sudays-a2510322a">LinkedIn</a><a href="#contact">Email</a></div>
+  </div>
+  <div class="demo">
+    <h2>Will this telecom customer leave?</h2>
+    <p>This is my trained churn model, running in your browser. Change the customer and see what moves the prediction.</p>
+    <div class="ctl">
+      <label class="wide" for="ten">Months with the company: <b id="tenv">5</b><input id="ten" type="range" min="1" max="72" value="5"></label>
+      <label for="con">Contract<select id="con"><option>Month-to-month</option><option>One year</option><option>Two year</option></select></label>
+      <label for="net">Internet<select id="net"><option>Fiber optic</option><option>DSL</option><option value="No">No internet</option></select></label>
+      <label for="pay">Payment<select id="pay"><option value="Electronic check">Electronic check</option><option value="Mailed check">Mailed check</option><option value="bank">Automatic bank transfer</option><option value="Credit card (automatic)">Automatic credit card</option></select></label>
+      <label for="sup">Tech support<select id="sup"><option>No</option><option>Yes</option></select></label>
+    </div>
+    <div class="res" aria-live="polite"><strong id="prob">80%</strong><span id="verdict">chance of leaving. Flag for retention.</span></div>
+    <div class="wf" id="wf"></div>
+    <div class="key"><span><s class="up"></s>Raises the risk</span><span><s class="dn"></s>Lowers the risk</span><span>Effects in log-odds, against the average customer</span></div>
+  </div>
+</div></section>
+
+<style>
+.prod{padding:clamp(64px,8vw,112px) 0}
+.prod>.w>p{margin:18px 0 0;font-size:19px;color:var(--soft)}
+.app{margin-top:clamp(44px,5vw,68px);padding-top:30px;border-top:2px solid var(--ink)}
+.app .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px clamp(28px,5vw,72px)}
+
+.pipe{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.pipe button{width:100%;height:100%;min-height:92px;text-align:left;border:0;padding:16px 14px 16px 30px;background:var(--ice);cursor:pointer;font-weight:700;line-height:1.25;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.pipe li:first-child button{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:18px}
+.pipe small{display:block;font-weight:450;font-size:14px;margin-top:4px;color:var(--soft)}
+.pipe button[aria-pressed=true]{background:var(--pink);color:var(--deep)}.pipe button[aria-pressed=true] small{color:var(--deep)}
+.pipe button:hover:not([aria-pressed=true]){background:var(--line)}
+.pipe button:focus-visible{outline-offset:-5px}
+.say{max-width:none;margin-top:14px;min-height:3.2em;font-size:18px}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,5vw,72px);align-items:center;margin-top:30px}
+.loop svg{width:100%;max-width:440px;display:block;margin:auto}
+.loop dl{margin:0;display:grid}.loop dl div{padding:14px 0;border-bottom:1px solid var(--line)}.loop dl div:last-child{border:0}
+dt{font-weight:700}dd{margin:2px 0 0;color:var(--soft)}
+@media(max-width:820px){.app .txt,.loop{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:minmax(0,1fr)}.pipe button,.pipe li:first-child button{clip-path:none;padding:14px 18px;min-height:0;border-radius:4px}}
+</style>
+<section class="prod" id="products"><div class="w">
+  <h2>AI products, built end to end</h2>
+  <p>Backend, AI pipeline and interface, designed to work as one system.</p>
+
+  <article class="app" id="ad">
+    <div class="txt">
+      <div><h3>AI Ad Generation Platform</h3><p class="stack" style="margin-top:10px">Python, FastAPI, OpenAI, ElevenLabs, React, BeautifulSoup, MoviePy, FFmpeg, Railway, Vercel</p><div class="links" id="adlinks" style="margin-top:8px"></div></div>
+      <p>Paste a product link and get back a finished video advert, with a written script, a voiceover and the product’s own images. Several stages depend on outside services and websites, so I built fallbacks that keep the pipeline going when one of them fails. I built it for a private client who has not launched it yet, so the code is private.</p>
+    </div>
+    <ol class="pipe" id="pipe"></ol>
+    <p class="say" id="say" aria-live="polite"></p>
+  </article>
+
+  <article class="app" id="learnlens">
+    <div class="txt">
+      <div><h3>LearnLens, an AI learning companion</h3><p class="stack" style="margin-top:10px">FastAPI, React, OpenAI, ChromaDB, SQLAlchemy, SQLite, pypdf</p><div class="links" style="margin-top:8px"><a href="https://github.com/M-sudais/learnlens-ai">View the code</a></div></div>
+      <p>Most study tools let you chat with a PDF. LearnLens finds out what you don’t understand in it, teaches you that part, then tests you again to show whether you improved. I built it for the ML Empowerment Build Challenge hackathon.</p>
+    </div>
+    <div class="loop">
+      <svg viewBox="0 0 440 400" role="img" aria-label="The LearnLens loop: map the topics, quiz, find gaps, tutor, retest, and back to the gaps that remain">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+        <g id="arcs" fill="none" stroke="var(--ink)" stroke-width="3" marker-end="url(#ah)"></g>
+        <g id="nodes" font-size="17" font-weight="700" text-anchor="middle"></g>
+        <text x="220" y="196" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">Your PDF</text><text x="220" y="219" text-anchor="middle" font-size="15" fill="var(--soft)">grounds quiz and tutor</text>
+      </svg>
+      <dl>
+        <div><dt>Answers come from the student’s own material</dt><dd>The document is split into 300-word overlapping chunks, embedded and stored in ChromaDB. The closest passages are retrieved for each question and tutor reply.</dd></div>
+        <div><dt>Scores are repeatable</dt><dd>Multiple-choice answers are graded in code, not by the language model, so the same answers always get the same score.</dd></div>
+        <div><dt>Progress is measured by topic</dt><dd>Each topic carries its own mastery score, compared before and after tutoring.</dd></div>
+      </dl>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.models{background:var(--deep);color:#e6f3f9;padding:clamp(64px,8vw,112px) 0;--soft:#a9c4d1;--ink:#e6f3f9;--line:#24465a}
+.models>.w>p{margin-top:18px;font-size:19px;color:var(--soft)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(32px,6vw,84px);padding:clamp(40px,5vw,60px) 0;border-bottom:1px solid var(--line);align-items:center}
+.case:last-child{border:0;padding-bottom:0}
+.case p{margin-top:14px}.case .stack{margin-top:16px}.case .links{margin-top:6px}
+.name{font-size:16px;color:var(--soft)}
+.case h3{margin-top:0}
+.fig{font-size:15px}.fig h4{margin:0 0 14px;font-size:16px;font-weight:650}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.2em;gap:12px;align-items:center}
+.bars i{display:block;height:26px;background:#10394b;border-radius:3px;overflow:hidden}.bars i u{display:block;height:100%;transition:width .25s}
+.bars b{font-size:17px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;border:0;padding:0}.pick button{min-width:54px;min-height:44px;background:transparent;border:1px solid #3b6b80;border-radius:6px;cursor:pointer;font-weight:650}
+.pick button[aria-pressed=true]{background:#e6f3f9;color:var(--deep)}
+.fig .note{color:var(--soft);margin-top:14px;font-size:15px}
+.case svg text{fill:#e6f3f9;font-size:15px}
+@media(max-width:820px){.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.bars div{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.6em;gap:8px;font-size:14px}}
+</style>
+<section class="models" id="models"><div class="w">
+  <h2>Models that answer a business question</h2>
+  <p>Each one starts from a decision someone has to make.</p>
+
+  <article class="case">
+    <div><h3>Catching 87% of customers about to leave, up from 78%</h3>
+      <p>In telecom, missing a customer who leaves usually costs more than contacting one who stays. I moved the churn model’s cutoff from 0.5 to 0.4 to catch more of them, and accepted more false alarms in return.</p>
+      <p class="stack">Telecom customer churn: 7,043 customers, logistic regression, SHAP, Streamlit. ROC-AUC 0.84.</p>
+      <div class="links"><a href="https://telecomcustomer-churn-prediction.streamlit.app/">Open the app</a><a href="https://github.com/M-sudais/customer-churn-prediction">View the code</a></div></div>
+    <div class="fig"><h4 id="tl">Pick a cutoff and see the trade</h4>
+      <div class="pick" id="pick" role="group" aria-labelledby="tl"></div>
+      <div class="bars" id="thr" aria-live="polite"></div><p class="note" id="thn"></p></div>
+  </article>
+
+  <article class="case">
+    <div><h3>A loan model that only uses what is known on the day</h3>
+      <p>Four columns in the data, such as the interest rate, are only set once a lender has assessed the loan, so I removed them. I then rebuilt the model on ten inputs available when someone applies. The score is lower, and the model can actually be used.</p>
+      <p class="stack">Explainable loan eligibility: 20,000 applications, logistic regression, SHAP, Streamlit.</p>
+      <div class="links"><a href="https://explainable-loan-eligibility-system.streamlit.app/">Open the app</a><a href="https://github.com/M-sudais/Explainable-loan-eligibility-system">View the code</a></div></div>
+    <div class="fig"><h4>ROC-AUC on 4,000 held-out applications</h4><div class="bars" id="loan"></div><p class="note">The deployed model finds 86% of approvable applications.</p></div>
+  </article>
+
+  <article class="case">
+    <div><h3>The biggest spenders hadn’t ordered in seven months, on average</h3>
+      <p>Grouping customers by how recently, how often and how much they buy suggests that the highest-spending segment is drifting away. That points a retention budget at a specific group, with a separate action for each of the others.</p>
+      <p class="stack">Customer segmentation: 250,000 transactions, about 49,700 customers, RFM analysis, K-Means, PCA.</p>
+      <div class="links"><a href="https://github.com/M-sudais/customer-segmentation-rfm-kmeans">View the code</a></div></div>
+    <div class="fig"><h4>Average spend against days since last purchase</h4><svg id="seg" height="300" style="width:100%;display:block" role="img" aria-label="Four segments. Loyal but at risk: 209 days, 19,782 spent. Active: 29 days, 15,949. Moderate: 334 days, 10,451. Low value: 518 days, 4,307."></svg></div>
+  </article>
+
+  <article class="case">
+    <div><h3>The same type of house costs four times more in Abuja than Ogun</h3>
+      <p>I trained a Random Forest to estimate Nigerian house prices from type, size and location. It outperformed linear regression, and each estimate comes with a plain-language list of what pushed the price up.</p>
+      <p class="stack">Nigerian house prices: listings from 25 states, Random Forest, SHAP, Streamlit.</p>
+      <div class="links"><a href="https://github.com/M-sudais/Nigeria-house-price-predictor">View the code</a></div></div>
+    <div class="fig"><h4>Median asking price of a detached duplex</h4><div class="bars" id="house"></div><p class="note">States with at least 40 distinct listings in the project’s dataset.</p></div>
+  </article>
+</div></section>
+
+<style>
+.sk{padding:clamp(64px,8vw,112px) 0}
+.sk ul{list-style:none;margin:clamp(30px,4vw,48px) 0 0;padding:0}
+.sk li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:8px 40px;padding:26px 0;border-top:1px solid var(--line)}
+.sk li>div{color:var(--soft)}.sk li>div a{display:block;color:var(--ink);padding:5px 0;width:fit-content}
+@media(max-width:820px){.sk li{grid-template-columns:minmax(0,1fr)}}
+.bg{background:var(--ice);padding:clamp(64px,8vw,112px) 0}
+.bg .g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px clamp(36px,6vw,90px);margin-top:clamp(30px,4vw,48px)}
+.bg h3{font-size:24px}.bg article{padding-bottom:34px}.bg article p{margin-top:8px}.bg .when{color:var(--soft);margin-top:4px}
+.bg ul{margin:12px 0 0;padding-left:20px}.bg li{padding:4px 0;max-width:62ch}
+@media(max-width:820px){.bg .g{grid-template-columns:minmax(0,1fr)}}
+.ct{background:var(--pink);color:var(--deep);padding:clamp(64px,9vw,120px) 0;--ink:#06222e;--bg:#fff}
+.ct h2{font-size:clamp(38px,6vw,72px);font-weight:800;letter-spacing:-.035em}
+.ct p{font-size:20px;margin:20px 0 28px}
+.mail{font-size:clamp(17px,2.6vw,30px);font-weight:750;overflow-wrap:anywhere;display:inline-block;margin-bottom:26px}
+.ct .btn:hover{background:#fff;border-color:#fff}.ct :focus-visible{outline-color:#06222e}
+footer{background:var(--deep);color:#a9c4d1;padding:26px 0;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center}footer a{padding:6px 0}
+</style>
+<section class="sk" id="skills"><div class="w">
+  <h2>What I work with, and where I’ve used it</h2>
+  <ul>
+    <li><h3>AI engineering</h3><div>OpenAI API, retrieval-augmented generation, embeddings, ChromaDB, prompt engineering, structured outputs, AI agents, ElevenLabs</div><div><a href="#learnlens">LearnLens</a><a href="#ad">AI Ad Generation Platform</a></div></li>
+    <li><h3>Machine learning</h3><div>Scikit-learn, TensorFlow, Keras, CNNs, SHAP, supervised and unsupervised learning, threshold selection, model evaluation</div><div><a href="#models">Churn, loan and house price models</a><a href="#background">Image classifier, internship</a></div></li>
+    <li><h3>Data science</h3><div>Python, Pandas, NumPy, Matplotlib, Seaborn, Jupyter, feature engineering, RFM, K-Means, PCA</div><div><a href="#models">Customer segmentation</a></div></li>
+    <li><h3>Software engineering</h3><div>FastAPI, REST APIs, SQLAlchemy, SQLite, JavaScript, React, Vite, Git, Linux, Railway, Vercel, Render, Streamlit</div><div><a href="#ad">AI Ad Generation Platform</a><a href="#learnlens">LearnLens</a></div></li>
+  </ul>
+</div></section>
+
+<section class="bg" id="background"><div class="w">
+  <h2>Background</h2>
+  <div class="g">
+    <div>
+      <article><h3>AI Developer, freelance project</h3><p class="when">Private client. February to August 2026</p><p>Built the <a href="#ad">AI Ad Generation Platform</a>, from the FastAPI pipeline to the React interface and deployment. I then researched and wrote the blueprint for the client’s next, larger product.</p></article>
+      <article><h3>Machine Learning Intern</h3><p class="when">National Centre for Artificial Intelligence and Robotics, Abuja. July to December 2024</p>
+        <ul><li>Built a CNN in TensorFlow and Keras that recognizes types of fruit and vegetable from images.</li><li>Developed a loan-eligibility risk model from structured financial data.</li><li>Worked on data preparation, feature engineering, training and evaluation in a research-driven team.</li></ul></article>
+      <article style="padding:0"><h3>B.Eng. Telecommunications Engineering</h3><p class="when">Federal University of Technology, Minna. 2025</p></article>
+    </div>
+    <div>
+      <article style="padding:0"><h3>Certifications</h3><ul><li>Machine Learning Specialization, Coursera (Andrew Ng)</li><li>Mathematics for Machine Learning, Coursera</li><li>Data Science Advanced, National Centre for Artificial Intelligence and Robotics</li><li>Python Advanced, National Centre for Artificial Intelligence and Robotics</li></ul></article>
+    </div>
+  </div>
+</div></section>
+
+<section class="ct" id="contact"><div class="w">
+  <h2>Hiring for ML or AI? Let’s talk.</h2>
+  <p>I’m looking for machine learning, AI engineering, data science and software roles.</p>
+  <a class="mail" href="mailto:aliyumuhammedsudays@gmail.com">aliyumuhammedsudays@gmail.com</a>
+  <div class="row"><button class="btn" id="copy" type="button">Copy email</button><a class="btn alt" data-cv href="Aliyu_Muhammed_Sudays_CV.pdf" download>Download CV</a><a class="btn alt" href="https://www.linkedin.com/in/aliyu-muhammed-sudays-a2510322a">LinkedIn</a><a class="btn alt" href="https://github.com/M-sudais">GitHub</a></div>
+</div></section>
+</main>
+<footer><div class="w"><span>Aliyu Muhammed Sudays, Nigeria</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+// Links shown under the AI Ad project.
+const AD_LINKS = { "Watch the demo": "https://youtu.be/xyGUnFaPBLA" };
+
+const $ = id => document.getElementById(id);
+$('adlinks').innerHTML = Object.entries(AD_LINKS).filter(e => e[1]).map(([t, u]) => `<a href="${u}">${t}</a>`).join('');
+
+// Churn model: weights, training means and scaling exported from churn_model.pkl, scaler.pkl and X_train_final.pkl.
+const M = {"b0": -0.6777893717780037, "coef": {"SeniorCitizen": 0.05731, "tenure": -1.14706, "MonthlyCharges": -0.53491, "TotalCharges": 0.47724, "gender_Male": 0.03107, "Partner_Yes": 0.01916, "Dependents_Yes": -0.23186, "PhoneService_Yes": -0.34468, "MultipleLines_No phone service": -0.18318, "MultipleLines_Yes": 0.32244, "InternetService_Fiber optic": 1.21316, "InternetService_No": -0.18167, "OnlineSecurity_No internet service": -0.18167, "OnlineSecurity_Yes": -0.33675, "OnlineBackup_No internet service": -0.18167, "OnlineBackup_Yes": -0.0732, "DeviceProtection_No internet service": -0.18167, "DeviceProtection_Yes": 0.03869, "TechSupport_No internet service": -0.18167, "TechSupport_Yes": -0.26791, "StreamingTV_No internet service": -0.18167, "StreamingTV_Yes": 0.39218, "StreamingMovies_No internet service": -0.18167, "StreamingMovies_Yes": 0.41733, "Contract_One year": -0.717, "Contract_Two year": -1.41323, "PaperlessBilling_Yes": 0.33727, "PaymentMethod_Credit card (automatic)": 0.00272, "PaymentMethod_Electronic check": 0.40519, "PaymentMethod_Mailed check": 0.05333}, "mean": {"SeniorCitizen": 0.0, "tenure": -0.0, "MonthlyCharges": -0.0, "TotalCharges": -0.0, "gender_Male": 0.50284, "Partner_Yes": 0.48438, "Dependents_Yes": 0.29801, "PhoneService_Yes": 0.90078, "MultipleLines_No phone service": 0.09922, "MultipleLines_Yes": 0.42421, "InternetService_Fiber optic": 0.44072, "InternetService_No": 0.21548, "OnlineSecurity_No internet service": 0.21548, "OnlineSecurity_Yes": 0.28807, "OnlineBackup_No internet service": 0.21548, "OnlineBackup_Yes": 0.35108, "DeviceProtection_No internet service": 0.21548, "DeviceProtection_Yes": 0.34576, "TechSupport_No internet service": 0.21548, "TechSupport_Yes": 0.29269, "StreamingTV_No internet service": 0.21548, "StreamingTV_Yes": 0.38942, "StreamingMovies_No internet service": 0.21548, "StreamingMovies_Yes": 0.39102, "Contract_One year": 0.2082, "Contract_Two year": 0.24121, "PaperlessBilling_Yes": 0.59123, "PaymentMethod_Credit card (automatic)": 0.2153, "PaymentMethod_Electronic check": 0.33564, "PaymentMethod_Mailed check": 0.22826}, "scale": {"SeniorCitizen": [0.16329, 0.36963], "tenure": [32.48509, 24.56656], "MonthlyCharges": [64.92996, 30.13543], "TotalCharges": [2301.31903, 2277.60705]}};
+const BILL = { 'Fiber optic': 91.675, DSL: 56.15, No: 20.15 }; // median monthly charge per plan
+const ADDONS = ['OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies'];
+const ROWS = {
+  'Time as a customer': ['tenure', 'TotalCharges'],
+  'Internet plan and bill': ['InternetService_Fiber optic', 'InternetService_No', 'MonthlyCharges', ...ADDONS.map(a => a + '_No internet service')],
+  'Contract': ['Contract_One year', 'Contract_Two year'],
+  'Payment method': ['PaymentMethod_Credit card (automatic)', 'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check'],
+  'Tech support': ['TechSupport_Yes']
+};
+function predict(c) {
+  const x = Object.fromEntries(Object.keys(M.coef).map(k => [k, 0]));
+  const z = (k, v) => (v - M.scale[k][0]) / M.scale[k][1], bill = BILL[c.net];
+  x.SeniorCitizen = z('SeniorCitizen', 0); x.tenure = z('tenure', c.ten);
+  x.MonthlyCharges = z('MonthlyCharges', bill); x.TotalCharges = z('TotalCharges', bill * c.ten);
+  x.gender_Male = x.PhoneService_Yes = x.PaperlessBilling_Yes = 1; // fixed typical profile
+  for (const k of ['InternetService_' + c.net, 'Contract_' + c.con, 'PaymentMethod_' + c.pay]) if (k in x) x[k] = 1;
+  if (c.net === 'No') ADDONS.forEach(a => x[a + '_No internet service'] = 1);
+  else if (c.sup === 'Yes') x.TechSupport_Yes = 1;
+  const eff = {}; let base = M.b0, total = M.b0;
+  for (const k in x) { eff[k] = M.coef[k] * (x[k] - M.mean[k]); base += M.coef[k] * M.mean[k]; total += M.coef[k] * x[k]; }
+  const used = new Set(Object.values(ROWS).flat());
+  const rows = Object.entries(ROWS).map(([n, ks]) => [n, ks.reduce((s, k) => s + eff[k], 0)]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  rows.push(['Everything else', Object.keys(eff).filter(k => !used.has(k)).reduce((s, k) => s + eff[k], 0)]);
+  return { p: 1 / (1 + Math.exp(-total)), base, rows };
+}
+window.__predict = predict;
+const sg = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
+$('wf').innerHTML = Array(6).fill('<div><span></span><i><u></u></i><em></em></div>').join('');
+function run() {
+  const none = $('net').value === 'No'; $('sup').disabled = none; if (none) $('sup').value = 'No';
+  $('tenv').textContent = $('ten').value;
+  const r = predict({ ten: +$('ten').value, con: $('con').value, net: $('net').value, pay: $('pay').value, sup: $('sup').value });
+  $('prob').textContent = Math.round(r.p * 100) + '%';
+  $('verdict').textContent = r.p >= .4 ? 'chance of leaving. Flag for retention.' : 'chance of leaving. No action needed.';
+  let q = r.base; const path = [q, ...r.rows.map(x => q += x[1])], mid = (Math.max(...path) + Math.min(...path)) / 2, span = Math.max(2.4, (Math.max(...path) - Math.min(...path)) * 1.04), lo = mid - span / 2, hi = mid + span / 2, pc = v => (v - lo) / (hi - lo) * 100; let at = r.base;
+  $('wf').style.setProperty('--z', pc(r.base) + '%');
+  [...$('wf').children].forEach((d, i) => {
+    const [n, v] = r.rows[i], a = Math.min(at, at + v), u = d.querySelector('u'); at += v;
+    d.children[0].textContent = n; d.children[2].textContent = sg(v);
+    u.className = v < 0 ? 'dn' : 'up'; u.style.left = pc(a) + '%'; u.style.width = Math.max(.6, Math.abs(v) / (hi - lo) * 100) + '%';
+  });
+}
+['ten', 'con', 'net', 'pay', 'sup'].forEach(i => $(i).addEventListener('input', run)); run();
+
+// AI Ad pipeline
+const PIPE = [
+  ['Read the page', 'BeautifulSoup', 'The backend fetches the product page and pulls out the details and images it needs.'],
+  ['Write the script', 'OpenAI', 'Product details go into a prompt that returns a short marketing script.'],
+  ['Record the voice', 'ElevenLabs', 'The script becomes a natural-sounding voiceover.'],
+  ['Edit the video', 'MoviePy, FFmpeg', 'Product images and voiceover are assembled and rendered into a video automatically.'],
+  ['Deliver the ad', 'React', 'The interface returns the finished advert. The platform is deployed on Railway and Vercel.']];
+$('pipe').innerHTML = PIPE.map((s, i) => `<li><button type="button" aria-pressed="${!i}">${s[0]}<small>${s[1]}</small></button></li>`).join('');
+$('say').textContent = PIPE[0][2];
+const pb = [...$('pipe').querySelectorAll('button')];
+pb.forEach((b, i) => b.addEventListener('click', () => { pb.forEach(x => x.setAttribute('aria-pressed', x === b)); $('say').textContent = PIPE[i][2]; }));
+
+// LearnLens loop
+const L = ['Map topics', 'Quiz', 'Find gaps', 'Tutor', 'Retest'], R = 148, P = (a, r = R) => [220 + r * Math.cos(a), 200 + r * Math.sin(a)];
+const A = i => -Math.PI / 2 + i * 2 * Math.PI / 5;
+$('arcs').innerHTML = L.map((_, i) => { const [a, b] = P(A(i) + .47), [c, d] = P(A(i + 1) - .47); return `<path d="M${a} ${b}A${R} ${R} 0 0 1 ${c} ${d}"/>`; }).join('');
+$('nodes').innerHTML = L.map((t, i) => { const [x, y] = P(A(i)); return `<rect x="${x - 57}" y="${y - 23}" width="114" height="46" rx="6" fill="${i === 2 ? 'var(--pink)' : 'var(--ice)'}"/><text x="${x}" y="${y + 6}" fill="${i === 2 ? '#06222e' : 'var(--ink)'}">${t}</text>`; }).join('');
+
+// Churn cutoff table from the project notebook (1,409 test customers, 374 of whom left)
+const T = [[.3, 92.8, 42.9, 808], [.4, 86.6, 46.6, 695], [.5, 78.3, 50.4, 581], [.6, 70.3, 53.9, 488], [.7, 60.4, 60.4, 374]];
+const bar = (n, w, v, c) => `<div><span>${n}</span><i><u class="${c}" style="width:${w}%"></u></i><b>${v}</b></div>`;
+$('pick').innerHTML = T.map(t => `<button type="button" aria-pressed="${t[0] === .4}">${t[0]}</button>`).join('');
+const tb = [...$('pick').children];
+function thr(i) {
+  const t = T[i]; tb.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  $('thr').innerHTML = bar('Leavers caught', t[1], Math.round(t[1]) + '%', 'up') + bar('Flags that were right', t[2], Math.round(t[2]) + '%', 'dn');
+  $('thn').textContent = `${t[3]} of 1,409 test customers flagged` + (t[0] === .4 ? '. This is the cutoff I chose.' : '.');
+}
+tb.forEach((b, i) => b.addEventListener('click', () => thr(i))); thr(1);
+
+$('loan').innerHTML = bar('Every remaining column', 100, '1.00', 'dn') + bar('Ten inputs known when applying', 93.9, '0.94', 'up');
+$('house').innerHTML = [['Abuja', 170], ['Lagos', 135], ['Rivers', 80], ['Imo', 75], ['Enugu', 70], ['Oyo', 55], ['Ogun', 40]].map(([s, v], i) => bar(s, v / 1.7, `₦${v}m`, i ? 'dn' : 'up')).join('');
+
+// Segment averages from the project notebook
+const S = [['Active', 29.3, 15949], ['Loyal, at risk', 209.3, 19782], ['Moderate', 333.8, 10451], ['Low value', 518.5, 4307]];
+function seg() {
+  const W = $('seg').clientWidth || 500, H = 300, x = d => 46 + d / 600 * (W - 66), y = m => 254 - m / 22000 * 236;
+  $('seg').innerHTML = [0, 10000, 20000].map(m => `<line x1="46" x2="${W}" y1="${y(m)}" y2="${y(m)}" stroke="#24465a"/><text x="38" y="${y(m) + 5}" text-anchor="end">${m ? m / 1000 + 'k' : 0}</text>`).join('')
+    + [0, 200, 400, 600].map(d => `<text x="${x(d)}" y="276" text-anchor="${d === 600 ? 'end' : 'middle'}">${d}</text>`).join('')
+    + `<text x="${(W + 46) / 2}" y="297" text-anchor="middle" style="fill:#a9c4d1">Days since last purchase</text>`
+    + S.map(([n, d, m], i) => `<circle cx="${x(d)}" cy="${y(m)}" r="${i === 1 ? 13 : 10}" fill="${i === 1 ? '#ff2e7e' : '#2f9bf4'}"/><text x="${x(d) + (i === 3 ? 0 : i === 0 ? -8 : 20)}" y="${y(m) + (i === 3 ? -18 : i === 0 ? 30 : 5)}" text-anchor="${i === 3 ? 'middle' : 'start'}" font-weight="650">${n}</text>`).join('');
+}
+const segObs = new ResizeObserver(seg); segObs.observe($('seg'));
+
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('aliyumuhammedsudays@gmail.com'); $('copy').textContent = 'Email copied'; }
+  catch { $('copy').textContent = 'Select the address above to copy it'; }
+  setTimeout(() => $('copy').textContent = 'Copy email', 2500);
+});
+}
+</script>
+</body>
+</html>
